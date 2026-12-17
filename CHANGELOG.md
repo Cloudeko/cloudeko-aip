@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Cloudeko/cloudeko-aip/compare/v0.1.0...v0.1.1) (2026-12-17)
+
+
+### Dependencies
+
+* release the dependency updates merged since 0.1.0 ([#12](https://github.com/Cloudeko/cloudeko-aip/issues/12)) ([6d23782](https://github.com/Cloudeko/cloudeko-aip/commit/6d237821033868645abd3f06039403ab5c9b57cd))
+
 ## 0.1.0 (2026-12-17)
 
 
