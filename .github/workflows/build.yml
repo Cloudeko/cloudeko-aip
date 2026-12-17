@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
   workflow_dispatch:
 
@@ -50,12 +50,12 @@ jobs:
         if: success()
         with:
           name: jars
-          path: '*/target/aquery*.jar'
+          path: '*/target/cloudeko-aip*.jar'
           if-no-files-found: error
 
   publish-snapshot:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read

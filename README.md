@@ -1,48 +1,48 @@
-# aquery
+# Cloudeko AIP
 
-aquery compiles the arguments of a List request to SQL. It supports
+Cloudeko AIP compiles the arguments of a List request to SQL. It supports
 [AIP-160](https://google.aip.dev/160) and [CEL](https://cel.dev) filters,
 [AIP-132](https://google.aip.dev/132) ordering, [AIP-158](https://google.aip.dev/158) page tokens
 and [AIP-157](https://google.aip.dev/157) read masks.
 
-aquery checks the text from the client against the schema of a resource. Then it gives SQL
+Cloudeko AIP checks the text from the client against the schema of a resource. Then it gives SQL
 fragments and bound values. The SQL is portable ISO SQL. PostgreSQL, MySQL, SQL Server, SQLite
 and H2 run it. [Databases](#databases) shows how they are different. The design follows the
 `aip160` and `aip132` packages of [LUCI](https://chromium.googlesource.com/infra/luci/luci-go).
 
 ## Installation
 
-aquery is published to [GitHub Packages](https://github.com/zZHorizonZz/aquery/packages). Add the
+Cloudeko AIP is published to [GitHub Packages](https://github.com/cloudeko/cloudeko-aip/packages). Add the
 repository and the dependency to your `pom.xml`:
 
 <!-- x-release-please-start-version -->
 ```xml
 <repositories>
   <repository>
-    <id>github-aquery</id>
-    <url>https://maven.pkg.github.com/zZHorizonZz/aquery</url>
+    <id>github-cloudeko-aip</id>
+    <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
   </repository>
 </repositories>
 
 <dependencies>
   <dependency>
-    <groupId>dev.horizon</groupId>
-    <artifactId>aquery</artifactId>
-    <version>0.4.1-SNAPSHOT</version>
+    <groupId>dev.cloudeko</groupId>
+    <artifactId>cloudeko-aip</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
   </dependency>
 </dependencies>
 ```
 <!-- x-release-please-end -->
 
-For CEL filters, also add `aquery-grammar-cel`. It brings [cel-java](https://github.com/google/cel-java)
+For CEL filters, also add `cloudeko-aip-grammar-cel`. It brings [cel-java](https://github.com/google/cel-java)
 and its dependencies. cel-java has no module names, thus put it on the class path:
 
 <!-- x-release-please-start-version -->
 ```xml
 <dependency>
-  <groupId>dev.horizon</groupId>
-  <artifactId>aquery-grammar-cel</artifactId>
-  <version>0.4.1-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-aip-grammar-cel</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 <!-- x-release-please-end -->
@@ -54,7 +54,7 @@ GitHub Packages needs a token even for public packages. Create a personal access
 <settings>
   <servers>
     <server>
-      <id>github-aquery</id>
+      <id>github-cloudeko-aip</id>
       <username>YOUR_GITHUB_USERNAME</username>
       <password>YOUR_TOKEN</password>
     </server>
@@ -64,9 +64,9 @@ GitHub Packages needs a token even for public packages. Create a personal access
 
 In GitHub Actions, use `${{ github.actor }}` and `${{ secrets.GITHUB_TOKEN }}` instead.
 
-Snapshots of `master` are published to the same repository as `0.x.y-SNAPSHOT` versions. Release
+Snapshots of `main` are published to the same repository as `0.x.y-SNAPSHOT` versions. Release
 notes are in [CHANGELOG.md](CHANGELOG.md) and on the
-[releases page](https://github.com/zZHorizonZz/aquery/releases).
+[releases page](https://github.com/cloudeko/cloudeko-aip/releases).
 
 ## Example
 
@@ -99,8 +99,8 @@ Each filter language has its own module and its own `FilterParser`:
 
 | Module                | Parser             | Language                                                                         |
 |-----------------------|--------------------|----------------------------------------------------------------------------------|
-| `aquery-grammar-ebnf` | `EbnfFilterParser` | the [AIP-160](https://google.aip.dev/160) EBNF. The `aquery` module includes it. |
-| `aquery-grammar-cel`  | `CelFilterParser`  | [CEL](https://cel.dev)                                                           |
+| `cloudeko-aip-grammar-ebnf` | `EbnfFilterParser` | the [AIP-160](https://google.aip.dev/160) EBNF. The `cloudeko-aip` module includes it. |
+| `cloudeko-aip-grammar-cel`  | `CelFilterParser`  | [CEL](https://cel.dev)                                                           |
 
 The server makes the parser of the language that it accepts, and keeps it. All parsers give the
 same `Filter` tree, thus the schema, the backends and the SQL are the same:
@@ -225,14 +225,14 @@ new Field.Builder("labels")
     .filterable()
     .build();
 // labels.site = "pilsen":
-// (EXISTS (SELECT 1 FROM user_labels aquery_kv WHERE aquery_kv.user_id = T.id AND aquery_kv.label_key = ? AND aquery_kv.label_value = ?))
+// (EXISTS (SELECT 1 FROM user_labels aip_kv WHERE aip_kv.user_id = T.id AND aip_kv.label_key = ? AND aip_kv.label_value = ?))
 ```
 
 To add a new type of field, write a new implementation of `FieldBackend`.
 
 Text from the client goes into the statement only through bound values. Column names come only
 from the schema. Thus the output is safe against SQL injection. Table aliases that start with
-`aquery_` are reserved for the SQL that the library writes.
+`aip_` are reserved for the SQL that the library writes.
 
 ## Databases
 
