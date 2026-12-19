@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Cloudeko/cloudeko-aip/compare/v0.1.1...v0.1.2) (2026-12-19)
+
+
+### Dependencies
+
+* update dependency dev.cloudeko:cloudeko-parent to v0.1.1 ([#15](https://github.com/Cloudeko/cloudeko-aip/issues/15)) ([37bfa52](https://github.com/Cloudeko/cloudeko-aip/commit/37bfa52d06380553d61df807b29d16eaf75cee0d))
+
 ## [0.1.1](https://github.com/Cloudeko/cloudeko-aip/compare/v0.1.0...v0.1.1) (2026-12-17)
 
 
