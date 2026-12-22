@@ -15,7 +15,7 @@ and H2 run it. [Databases](#databases) shows how they are different. The design 
 Cloudeko AIP is published to [GitHub Packages](https://github.com/cloudeko/cloudeko-aip/packages). Add the
 repository and the dependency to your `pom.xml`:
 
-<!-- x-release-please-start-version -->
+<!-- x-release-please-released-start-version -->
 ```xml
 <repositories>
   <repository>
@@ -28,24 +28,24 @@ repository and the dependency to your `pom.xml`:
   <dependency>
     <groupId>dev.cloudeko</groupId>
     <artifactId>cloudeko-aip</artifactId>
-    <version>0.1.3-SNAPSHOT</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 ```
-<!-- x-release-please-end -->
+<!-- x-release-please-released-end -->
 
 For CEL filters, also add `cloudeko-aip-grammar-cel`. It brings [cel-java](https://github.com/google/cel-java)
 and its dependencies. cel-java has no module names, thus put it on the class path:
 
-<!-- x-release-please-start-version -->
+<!-- x-release-please-released-start-version -->
 ```xml
 <dependency>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-aip-grammar-cel</artifactId>
-  <version>0.1.3-SNAPSHOT</version>
+  <version>0.1.2</version>
 </dependency>
 ```
-<!-- x-release-please-end -->
+<!-- x-release-please-released-end -->
 
 GitHub Packages needs a token even for public packages. Create a personal access token with the
 `read:packages` scope, and add it to `~/.m2/settings.xml` under the same id:
