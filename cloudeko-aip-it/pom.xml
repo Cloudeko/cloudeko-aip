@@ -15,7 +15,7 @@
     <maven.deploy.skip>true</maven.deploy.skip>
     <maven.install.skip>true</maven.install.skip>
 
-    <h2.version>2.5.252</h2.version>
+    <h2.version>2.6.260</h2.version>
     <mysql-connector.version>26.10.0</mysql-connector.version>
   </properties>
 
